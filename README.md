@@ -115,17 +115,17 @@ Two smaller ones: a space-separated boolean attribute after a value (`a(href=x d
 ## Compatibility
 
 - highlight.js 11.
-- `src/` is plain ES2018 without dependencies; Node.js 20 or later for the package tooling. `dist/` runs in every browser highlight.js 11 supports.
+- `src/` is plain ES2018 without dependencies; Node.js 22.12 or later for the package tooling. `dist/` runs in every browser highlight.js 11 supports.
 
 ## 🧪 Development
 
 ```bash
-npx vitest run
-npm run lint
+npm test        # the suite, once (npm run test:watch for watch mode)
+npm run lint    # nera-stan, the Nera style check
 npm run build   # rebuild dist/ and demo/demo.js after changing src/, and commit them
 ```
 
-The tests are markup fixtures in highlight.js's format: `test/markup/pug/<case>.txt` is the input, `<case>.expect.txt` the expected HTML. `WRITE_EXPECT=1 npx vitest run` rewrites the expect files from the current grammar; review that diff before committing it. CI fails when `dist/` or the demo was not rebuilt. The demo (`demo/`, served by GitHub Pages, not part of the npm package) bundles the grammar from `src/` with highlight.js and self-hosted fonts, so it loads nothing from third parties.
+The tests are markup fixtures in highlight.js's format: `test/markup/pug/<case>.txt` is the input, `<case>.expect.txt` the expected HTML. `WRITE_EXPECT=1 npm test` rewrites the expect files from the current grammar; review that diff before committing it. CI fails when `dist/` or the demo was not rebuilt. The demo (`demo/`, served by GitHub Pages, not part of the npm package) bundles the grammar from `src/` with highlight.js and self-hosted fonts, so it loads nothing from third parties.
 
 ## 📦 License
 

@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-28
+
+### Changed
+
+-   `engines` documents the real Node floor, `>=22.12.0` (was `>=20`):
+    Node 20 is past its end of life, and the package's tooling (vitest,
+    `nera-stan`) needs 22.12. The grammar in `src/` and the files in `dist/`
+    are unchanged.
+-   Development: `npm run lint` runs `nera-stan`, the Nera style check, and
+    `npm test` runs the suite once (`npm run test:watch` for watch mode).
+
 ## [1.0.4] - 2026-10-11
 
 ### Changed
