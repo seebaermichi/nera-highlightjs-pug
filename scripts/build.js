@@ -4,7 +4,7 @@
 // It also builds the demo page's script and themes (demo/).
 // Run `npm run build` after changing src/ and commit dist/ and demo/; CI
 // checks both.
-import fs from 'fs'
+import fs from 'node:fs'
 import { build } from 'esbuild'
 
 const common = {

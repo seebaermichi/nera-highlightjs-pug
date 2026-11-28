@@ -2,6 +2,7 @@
 // highlight.js (common languages, which include JavaScript and XML) plus
 // the grammar from src/, so the page always shows the current grammar and
 // loads nothing from third parties.
+/* global document, matchMedia -- the demo page runs in the browser */
 import hljs from 'highlight.js/lib/common'
 import pug from '../src/languages/pug.js'
 

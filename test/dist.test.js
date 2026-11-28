@@ -1,5 +1,5 @@
-import fs from 'fs'
-import vm from 'vm'
+import fs from 'node:fs'
+import vm from 'node:vm'
 import { describe, it, expect } from 'vitest'
 import core from 'highlight.js/lib/core'
 import javascript from 'highlight.js/lib/languages/javascript'
