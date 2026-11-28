@@ -1,11 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
 import { describe, it, expect } from 'vitest'
 import hljs from 'highlight.js'
 import pug from '../src/languages/pug.js'
 
-const markupDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'markup/pug')
+const markupDir = path.join(import.meta.dirname, 'markup/pug')
 
 hljs.registerLanguage('pug', pug)
 
