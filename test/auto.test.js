@@ -100,8 +100,12 @@ describe('highlightAuto', () => {
     })
 
     // Best effort: whole templates with `extends`, `include`, `mixin` or
-    // `each` are detected; short snippets usually are not, and need their
-    // language named (as a ```pug fence does).
+    // `each`, and components rich in classes and attributes, are detected;
+    // short snippets often are not, and need their language named (as a
+    // ```pug fence does). Listed are only fixtures detected on both
+    // highlight.js 11.12.0 and 11.13.0 (whose GML scores `.member` and
+    // `name(`); `theme-components-about-me` and `-blog` still go to GML on
+    // 11.13.0.
     it.each([
         'theme-layouts-layout',
         'theme-mixins-header',
@@ -109,7 +113,13 @@ describe('highlightAuto', () => {
         'theme-mixins-section',
         'theme-pages-default',
         'theme-pages-home',
+        'theme-pages-blog-detail',
+        'theme-components-courses',
+        'theme-components-intro',
+        'theme-components-references',
+        'theme-components-services',
         'nera-js-org-tag-your-content-0',
+        'nera-js-org-write-a-local-plugin-0',
     ])('chooses Pug for %s', (name) => {
         const code = fs.readFileSync(path.join(markupDir, `${name}.txt`), 'utf-8')
         expect(hljs.highlightAuto(code).language).toBe('pug')

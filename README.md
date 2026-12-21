@@ -110,7 +110,7 @@ highlight.js matches patterns line by line and does not track indentation. Pug c
 
 Two smaller ones: a space-separated boolean attribute after a value (`a(href=x disabled)`) is read as part of the value (with commas, `a(href=x, disabled)`, it is an attribute), and a regex literal containing parentheses inside an attribute value is split into several fragments. Both are cosmetic.
 
-**Auto-detection** (`hljs.highlightAuto`) is best effort. Generic patterns such as a word at the start of a line or `.class` carry no weight, so prose and other languages are not taken for Pug. Whole templates with `extends`, `include`, `mixin` or `each` are usually detected; short snippets often are not, so name the language: ```` ```pug ````, or `class="language-pug"`.
+**Auto-detection** (`hljs.highlightAuto`) is best effort. A word at the start of a line carries no weight, and a `.class`, `#id` or attribute name only a little, so prose and other languages are not taken for Pug. Whole templates with `extends`, `include`, `mixin` or `each`, and components rich in classes and attributes, are usually detected; short snippets often are not, so name the language: ```` ```pug ````, or `class="language-pug"`.
 
 ## Compatibility
 

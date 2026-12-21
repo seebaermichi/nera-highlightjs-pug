@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-21
+
+### Fixed
+
+-   `hljs.highlightAuto` picks Pug again for templates that highlight.js
+    11.13.0 took for GML (whose new rules score `.member` and `name(`, which
+    Pug lines such as `header.nav(data-nav)` are full of). Class and id
+    shorthand and attribute names now count once each, `each … in` counts
+    like `mixin`, and the JavaScript of a `- const|let|var` line counts too.
+    Only detection changes: every token keeps its scope, and the
+    highlighted HTML is unchanged.
+
 ## [1.1.0] - 2026-11-28
 
 ### Changed
