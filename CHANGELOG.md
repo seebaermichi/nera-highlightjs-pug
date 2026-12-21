@@ -13,9 +13,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     11.13.0 took for GML (whose new rules score `.member` and `name(`, which
     Pug lines such as `header.nav(data-nav)` are full of). Class and id
     shorthand and attribute names now count once each, `each … in` counts
-    like `mixin`, and the JavaScript of a `- const|let|var` line counts too.
-    Only detection changes: every token keeps its scope, and the
-    highlighted HTML is unchanged.
+    like `mixin`, the JavaScript of a `- const|let|var` line counts too, a
+    `+mixin(…)` call weighs more, and piped text that opens with `#{`
+    (`| #{ name }`) counts like the same text after a tag. Only detection
+    changes: every token keeps its scope, and the highlighted HTML is
+    unchanged.
 
 ## [1.1.0] - 2026-11-28
 

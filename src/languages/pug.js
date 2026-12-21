@@ -124,10 +124,12 @@ export default function pug(hljs) {
 
     // The parts of a tag, in the order Pug allows them: name or `#{…}` or
     // `+mixin(args)`, then classes, ids and `(attributes)` in any order.
+    // A `+mixin(…)` call weighs more than a class or an attribute name:
+    // no other language writes a call as `+name(`.
     const TAG_PARTS = [
         { scope: 'name', match: /[A-Za-z_][\w-]*(?::[\w-]+)*/, relevance: 0 },
         INTERPOLATION,
-        callWithArguments(/\+[\w$-]+/, 'title.function', 2),
+        callWithArguments(/\+[\w$-]+/, 'title.function', 5),
         { scope: 'title.function', match: /\+[\w$-]+/, relevance: 0 },
         CLASS,
         ID,
@@ -227,6 +229,14 @@ export default function pug(hljs) {
             keywordLine(/(?:when|default)(?![\w-])/, 0, CASE_BRANCH),
             keywordLine(/(?:else[ \t]+if|if|unless|while|case)(?![\w-])/, 0, JS),
             keywordLine(/(?:else|yield)(?![\w-])/, 0),
+            // `| #{ name }`: piped text that opens with an interpolation
+            // counts, like the same text after a tag (see TAG_REST).
+            {
+                match: [INDENT, /\|/, /[ \t]+(?=[#!]\{)/],
+                scope: { 2: 'punctuation' },
+                relevance: 3,
+                starts: { end: /$/, relevance: 0, contains: TEXT_PARTS },
+            },
             {
                 match: [INDENT, /\|/],
                 scope: { 2: 'punctuation' },
