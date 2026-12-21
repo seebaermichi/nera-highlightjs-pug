@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeAll } from 'vitest'
 import hljs from 'highlight.js'
 import pug from '../src/languages/pug.js'
 
@@ -8,8 +8,10 @@ const markupDir = path.join(import.meta.dirname, 'markup/pug')
 
 hljs.registerLanguage('pug', pug)
 
-// Generic patterns (a word at line start, `.class`, `(…)`) carry no
-// relevance, so other languages and prose must not be detected as Pug.
+// Generic patterns (a word at line start, `(…)`) carry no relevance, and
+// `.class`, `#id` and attribute names only 1 each, so other languages and
+// prose must not be detected as Pug. GML and Stylus sit closest to those
+// weights (`.member`, `name(` in GML; `.class` lines in Stylus).
 const notPug = {
     prose: `This is a paragraph of plain text.
 It spans several lines, and some of them
@@ -67,9 +69,32 @@ for item in list
   %h1= post.title
   %p
     = post.body`,
+    gml: `function scr_move(spd) {
+    var dir = point_direction(x, y, mouse_x, mouse_y);
+    x += lengthdir_x(spd, dir);
+    y += lengthdir_y(spd, dir);
+    if (place_meeting(x, y, obj_wall)) {
+        instance_destroy();
+    }
+    global.score = other.points + self.bonus;
+}`,
+    stylus: `.nav
+  display flex
+  .item
+    color red
+    &:hover
+      color blue
+#main
+  width 100%`,
 }
 
 describe('highlightAuto', () => {
+    // The first highlightAuto call compiles every registered language (~3-5 s
+    // cold), which would otherwise count against the first test's timeout.
+    beforeAll(() => {
+        hljs.highlightAuto('warm up')
+    }, 30_000)
+
     it.each(Object.entries(notPug))('does not choose Pug for %s', (name, code) => {
         expect(hljs.highlightAuto(code).language).not.toBe('pug')
     })

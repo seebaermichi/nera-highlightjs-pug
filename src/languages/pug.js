@@ -15,6 +15,7 @@ export default function pug(hljs) {
 
     // JavaScript as a sub-language. Its relevance is not added to Pug's, so
     // JavaScript-heavy snippets are not mistaken for Pug by highlightAuto.
+    // Only the `- const|let|var` line lets it count (see there).
     const JS = { subLanguage: 'javascript', relevance: 0 }
 
     // Strings and brackets inside an expression, so that a `,` `)` or `}`
@@ -71,7 +72,9 @@ export default function pug(hljs) {
     }
 
     const ATTRIBUTE_LIST = [
-        { scope: 'attr', match: /[^\s(),=!'"`]+/, relevance: 0 },
+        // Each attribute name counts once, as GML counts each `.member`
+        // (highlight.js 11.13): `a.brand(href=…)` would otherwise score for GML.
+        { scope: 'attr', match: /[^\s(),=!'"`]+/, relevance: 1 },
         ATTRIBUTE_VALUE,
     ]
     const ATTRIBUTES = { begin: /\(/, end: /\)/, relevance: 0, contains: ATTRIBUTE_LIST }
@@ -96,8 +99,10 @@ export default function pug(hljs) {
         contains: [{ begin: /(?=[^)])/, end: /(?=\))/, ...JS, contains: NESTED }],
     })
 
-    const CLASS = { scope: 'selector-class', match: /\.[\w-]+/, relevance: 0 }
-    const ID = { scope: 'selector-id', match: /#[\w-]+/, relevance: 0 }
+    // Class and id shorthand count once each, for the same reason as the
+    // attribute names above.
+    const CLASS = { scope: 'selector-class', match: /\.[\w-]+/, relevance: 1 }
+    const ID = { scope: 'selector-id', match: /#[\w-]+/, relevance: 1 }
     // `\#{` and `\#[` are literal text.
     const ESCAPE = { match: /\\[#!][{[]/, relevance: 0 }
 
@@ -209,7 +214,7 @@ export default function pug(hljs) {
             {
                 match: [INDENT, /each/, /[ \t]+/, /[\w$]+(?:[ \t]*,[ \t]*[\w$]+)?/, /[ \t]+/, /in/, /[ \t]*/],
                 scope: { 2: 'keyword', 6: 'keyword' },
-                relevance: 5,
+                relevance: 10,
                 starts: { end: /$/, ...JS },
             },
             {
@@ -228,12 +233,14 @@ export default function pug(hljs) {
                 relevance: 0,
                 starts: { end: /$/, relevance: 0, contains: TEXT_PARTS },
             },
-            // `- const x = 1`: unbuffered code.
+            // `- const x = 1`: unbuffered code. Its JavaScript counts
+            // (`relevance: 1` lets the sub-language's relevance through): a
+            // declaration after `- ` is Pug's own, unlike a bare `-` or `=`.
             {
                 match: [INDENT, /-/, /[ \t]+/, /(?:const|let|var)(?=[ \t])/],
                 scope: { 2: 'operator', 4: 'keyword' },
                 relevance: 2,
-                starts: { end: /$/, ...JS },
+                starts: { end: /$/, ...JS, relevance: 1 },
             },
             {
                 match: [INDENT, /-(?=[ \t]|$)/, /[ \t]*/],
